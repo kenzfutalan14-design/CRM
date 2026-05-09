@@ -1,0 +1,162 @@
+import { useState } from "react";
+
+export default function CRMSoftware() { const [customers, setCustomers] = useState([ { id: 1, name: "Juan Dela Cruz", company: "ABC Trading", email: "juan@email.com", status: "Active", }, { id: 2, name: "Maria Santos", company: "Bright Solutions", email: "maria@email.com", status: "Pending", }, ]);
+
+const [search, setSearch] = useState(""); const [newCustomer, setNewCustomer] = useState({ name: "", company: "", email: "", });
+
+const addCustomer = () => { if (!newCustomer.name || !newCustomer.company || !newCustomer.email) return;
+
+setCustomers([
+  ...customers,
+  {
+    id: Date.now(),
+    ...newCustomer,
+    status: "Active",
+  },
+]);
+
+setNewCustomer({
+  name: "",
+  company: "",
+  email: "",
+});
+
+};
+
+const filteredCustomers = customers.filter((customer) => customer.name.toLowerCase().includes(search.toLowerCase()) );
+
+return ( <div className="min-h-screen bg-gray-100 p-6"> <div className="max-w-7xl mx-auto"> <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4"> <div> <h1 className="text-4xl font-bold text-gray-800"> Online CRM System </h1> <p className="text-gray-500 mt-1"> Deploy-ready customer relationship management software. </p> </div>
+
+<a
+        href="https://vercel.com"
+        target="_blank"
+        className="bg-black hover:bg-gray-800 text-white px-5 py-3 rounded-2xl shadow-lg transition text-center"
+      >
+        Deploy to Vercel
+      </a>
+    </div>
+
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <div className="bg-white rounded-2xl shadow-md p-6">
+        <h2 className="text-gray-500 text-sm">Total Customers</h2>
+        <p className="text-3xl font-bold mt-2">{customers.length}</p>
+      </div>
+
+      <div className="bg-white rounded-2xl shadow-md p-6">
+        <h2 className="text-gray-500 text-sm">Sales This Month</h2>
+        <p className="text-3xl font-bold mt-2">₱245,000</p>
+      </div>
+
+      <div className="bg-white rounded-2xl shadow-md p-6">
+        <h2 className="text-gray-500 text-sm">Pending Deals</h2>
+        <p className="text-3xl font-bold mt-2">18</p>
+      </div>
+    </div>
+
+    <div className="bg-white rounded-2xl shadow-md p-6 mb-8">
+      <h2 className="text-2xl font-semibold mb-4">Add Customer</h2>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <input
+          type="text"
+          placeholder="Customer Name"
+          value={newCustomer.name}
+          onChange={(e) =>
+            setNewCustomer({ ...newCustomer, name: e.target.value })
+          }
+          className="border rounded-xl px-4 py-3"
+        />
+
+        <input
+          type="text"
+          placeholder="Company"
+          value={newCustomer.company}
+          onChange={(e) =>
+            setNewCustomer({ ...newCustomer, company: e.target.value })
+          }
+          className="border rounded-xl px-4 py-3"
+        />
+
+        <input
+          type="email"
+          placeholder="Email"
+          value={newCustomer.email}
+          onChange={(e) =>
+            setNewCustomer({ ...newCustomer, email: e.target.value })
+          }
+          className="border rounded-xl px-4 py-3"
+        />
+
+        <button
+          onClick={addCustomer}
+          className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-4 py-3"
+        >
+          Add Customer
+        </button>
+      </div>
+    </div>
+
+    <div className="bg-white rounded-2xl shadow-md p-6">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4 gap-4">
+        <h2 className="text-2xl font-semibold">Customer List</h2>
+
+        <input
+          type="text"
+          placeholder="Search customer..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="border rounded-xl px-4 py-2 w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse">
+          <thead>
+            <tr className="bg-gray-100 text-left">
+              <th className="p-4">Name</th>
+              <th className="p-4">Company</th>
+              <th className="p-4">Email</th>
+              <th className="p-4">Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {filteredCustomers.map((customer) => (
+              <tr key={customer.id} className="border-b hover:bg-gray-50">
+                <td className="p-4 font-medium">{customer.name}</td>
+                <td className="p-4">{customer.company}</td>
+                <td className="p-4">{customer.email}</td>
+                <td className="p-4">
+                  <span
+                    className={`px-3 py-1 rounded-full text-sm font-medium ${
+                      customer.status === "Active"
+                        ? "bg-green-100 text-green-700"
+                        : "bg-yellow-100 text-yellow-700"
+                    }`}
+                  >
+                    {customer.status}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div className="bg-white rounded-2xl shadow-md p-6 mt-8">
+      <h2 className="text-2xl font-semibold mb-4">How to Deploy</h2>
+
+      <ol className="list-decimal pl-6 space-y-3 text-gray-700">
+        <li>Create a GitHub repository and upload this project.</li>
+        <li>Go to Vercel and sign in with GitHub.</li>
+        <li>Click “Add New Project”.</li>
+        <li>Select your CRM repository.</li>
+        <li>Click “Deploy”.</li>
+        <li>Your CRM system will be live online in minutes.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+); }
